@@ -1,0 +1,6 @@
+{
+  "name": "Sunny Run",
+  "description": "A bright low-poly 3D countryside endless runner built in Kotlin and OpenGL ES 3.0.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Sunny Run</string>
+    <string name="tagline">Countryside 3D Endless Runner</string>
+    <string name="action_play">PLAY</string>
+    <string name="action_resume">RESUME</string>
+    <string name="action_restart">RESTART</string>
+    <string name="action_run_again">RUN AGAIN</string>
+    <string name="action_title_menu">HOME</string>
+    <string name="label_score">SCORE</string>
+    <string name="label_best">BEST</string>
+    <string name="label_distance">DISTANCE</string>
+    <string name="label_coins">COINS</string>
+    <string name="label_total_coins">TOTAL COINS</string>
+    <string name="label_paused">PAUSED</string>
+    <string name="label_game_over">RUN COMPLETE</string>
+    <string name="label_new_best">NEW BEST!</string>
+    <string name="label_speed_badge">%1$.1fx</string>
+    <string name="label_meters">%1$dm</string>
+    <string name="hint_swipe_lanes">Swipe Left / Right to Steer</string>
+    <string name="hint_swipe_vertical">Swipe Up to Jump • Down to Slide</string>
+    <string name="powerup_magnet">MAGNET</string>
+    <string name="powerup_shield">SHIELD</string>
+    <string name="powerup_multiplier">2X SCORE</string>
+    <string name="banner_shield_saved">SHIELD SAVED!</string>
+    <string name="banner_magnet_on">COIN MAGNET!</string>
+    <string name="banner_multiplier_on">2X MULTIPLIER!</string>
+    <string name="banner_shield_on">SHIELD READY!</string>
+    <string name="cd_pause">Pause game</string>
+    <string name="cd_sound_on">Mute sound effects</string>
+    <string name="cd_sound_off">Unmute sound effects</string>
+    <string name="cd_coin_icon">Coins collected</string>
+    <string name="cd_trophy_icon">Best score</string>
+    <string name="cd_shield_icon">Shield active</string>
+    <string name="cd_magnet_icon">Magnet active</string>
+    <string name="cd_multiplier_icon">Double score active</string>
+</resources>
