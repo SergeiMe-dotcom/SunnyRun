@@ -25,7 +25,7 @@ jobs:
       - name: Generate Keystore
         run: |
           keytool -genkeypair -v \
-            -keystore release-key.jks \
+            -keystore my-upload-key.jks \
             -alias my-key \
             -keyalg RSA \
             -keysize 2048 \
@@ -34,21 +34,19 @@ jobs:
             -keypass android123 \
             -dname "CN=App, OU=Dev, O=Org, L=City, S=State, C=US"
 
-      - name: Build Release APK
+      - name: Build Signed Release APK
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease
-
-      - name: Sign APK
-        run: |
-          BUILD_TOOLS=$(find $ANDROID_HOME/build-tools -maxdepth 1 -type d | sort -V | tail -n 1)
-          $BUILD_TOOLS/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app-aligned.apk
-          $BUILD_TOOLS/apksigner sign --ks release-key.jks --ks-key-alias my-key --ks-pass pass:android123 --key-pass pass:android123 --out app-release-signed.apk app-aligned.apk
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file=${{ github.workspace }}/my-upload-key.jks \
+            -Pandroid.injected.signing.store.password=android123 \
+            -Pandroid.injected.signing.key.alias=my-key \
+            -Pandroid.injected.signing.key.password=android123
 
       - name: Upload APK and Keystore
         uses: actions/upload-artifact@v4
         with:
           name: ready-apk-and-key
           path: |
-            app-release-signed.apk
-            release-key.jks
+            app/build/outputs/apk/release/app-release.apk
+            my-upload-key.jks
